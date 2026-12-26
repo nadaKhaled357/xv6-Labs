@@ -131,7 +131,16 @@ found:
     release(&p->lock);
     return 0;
   }
-
+  #ifdef LAB_PGTBL
+  // Allocate a page that is shared with user space and put the pid in it.
+  if((p->usyscall = (struct usyscall *)kalloc()) == 0){
+    freeproc(p);
+    release(&p->lock);
+    return 0;
+  }
+  memset(p->usyscall, 0, PGSIZE);
+  p->usyscall->pid = p->pid;
+  #endif
   // An empty user page table.
   p->pagetable = proc_pagetable(p);
   if(p->pagetable == 0){
