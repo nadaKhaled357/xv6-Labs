@@ -149,7 +149,7 @@ vmprintwalk(pagetable_t pagetable, int level, uint64 base) {
     if((pte & PTE_V) == 0)
       continue;
     uint64 va = base | ((uint64)i << PXSHIFT(level));
-    printf("..");
+    printf(" ..");
     for(int j = level; j < 2; j++)
       printf(" ..");
     printf("%p: pte %p pa %p\n", (void*)va, (void*)pte, (void*)PTE2PA(pte));
